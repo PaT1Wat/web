@@ -1,11 +1,31 @@
-python -m venv myenv สร้างสภาพแวดล้อม
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass เปิด
-myenv\Scripts\activate เข้าสู่สภาพแวดล้อม
+# การติดตั้งและใช้งาน Web Action Recognition System
 
-pip install -r requirement.txt
+## การเตรียมสภาพแวดล้อม Python
+python -m venv myenv                          # สร้างสภาพแวดล้อม
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass  # เปิด (Windows)
+myenv\Scripts\activate                        # เข้าสู่สภาพแวดล้อม
+pip install -r requirement.txt               # ติดตั้ง dependencies
+
+## การรัน Server
 cd server
-uvicorn main:app --reload
+uvicorn main:app --reload                     # รัน AI detection server
+# หรือ: python -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload
 
-deactivate ปิด/ออก
-python 3.10.9
+## การใช้งาน
+1. เปิด realtime.html ในเบราว์เซอร์
+2. กด "เริ่มกล้อง" -> "เริ่มตรวจจับ"
+3. ระบบจะตรวจจับการโกงแบบเรียลไทม์
+
+## Git Commands
+git add .                                     # เพิ่มไฟล์ทั้งหมด
+git commit -m "commit message"                # สร้าง commit
+git push origin main                          # อัปโหลดขึ้น GitHub
+
+## การปิดระบบ
+deactivate                                    # ปิด/ออกจากสภาพแวดล้อม
+
+## ข้อมูลระบบ
+Python: 3.10.9
+GitHub: https://github.com/PaT1Wat/web.git
+Server: http://localhost:8000
 
